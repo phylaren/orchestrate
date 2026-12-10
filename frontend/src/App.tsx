@@ -1,3 +1,9 @@
+import { AuthProvider } from './auth/AuthContext';
+
 export function App() {
-  return <h1>Orchestrate</h1>;
+  return (
+    <AuthProvider>
+      <h1>Orchestrate</h1>
+    </AuthProvider>
+  );
 }
