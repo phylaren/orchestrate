@@ -13,7 +13,8 @@ interface Tab {
 const TABS: Tab[] = [
   { to: '', label: 'Обов’язки', end: true },
   { to: 'confirmations', label: 'Підтвердження' },
-  { to: 'members', label: 'Учасники' }
+  { to: 'members', label: 'Учасники' },
+  { to: 'statistics', label: 'Статистика' }
 ];
 
 function HouseholdHeader() {
