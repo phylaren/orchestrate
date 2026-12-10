@@ -10,7 +10,10 @@ interface Tab {
   end?: boolean;
 }
 
-const TABS: Tab[] = [{ to: '', label: 'Обов’язки', end: true }];
+const TABS: Tab[] = [
+  { to: '', label: 'Обов’язки', end: true },
+  { to: 'members', label: 'Учасники' }
+];
 
 function HouseholdHeader() {
   const { household, members, isOwner } = useHousehold();
