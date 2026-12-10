@@ -5,6 +5,7 @@ import { RequireAuth } from './components/RequireAuth';
 import { HouseholdLayout } from './household/HouseholdLayout';
 import { ChoreBoardPage } from './pages/chores/ChoreBoardPage';
 import { ChoreCreatePage } from './pages/chores/ChoreCreatePage';
+import { ChoreDetailPage } from './pages/chores/ChoreDetailPage';
 import { ChoreEditPage } from './pages/chores/ChoreEditPage';
 import { HouseholdsPage } from './pages/HouseholdsPage';
 import { LoginPage } from './pages/LoginPage';
@@ -25,6 +26,7 @@ export function App() {
               <Route path="/households/:householdId" element={<HouseholdLayout />}>
                 <Route index element={<ChoreBoardPage />} />
                 <Route path="chores/new" element={<ChoreCreatePage />} />
+                <Route path="chores/:choreId" element={<ChoreDetailPage />} />
                 <Route path="chores/:choreId/edit" element={<ChoreEditPage />} />
               </Route>
               <Route path="*" element={<NotFoundPage />} />
