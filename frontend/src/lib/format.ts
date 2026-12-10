@@ -1,4 +1,11 @@
-import type { ConfirmationStatus, MembershipPermission, SwapRequestStatus, SwapType } from '../api/types';
+import type {
+  ConfirmationStatus,
+  MembershipPermission,
+  PhotoStatus,
+  RoomZone,
+  SwapRequestStatus,
+  SwapType
+} from '../api/types';
 
 const LOCALE = 'uk-UA';
 
@@ -93,3 +100,25 @@ export const SWAP_TYPE_LABELS: Record<SwapType, string> = {
   PERMANENT: 'Постійний',
   TEMPORARY: 'Тимчасовий'
 };
+
+export const ZONE_LABELS: Record<RoomZone, string> = {
+  KITCHEN: 'Кухня',
+  BATHROOM: 'Ванна кімната',
+  LIVING_ROOM: 'Вітальня',
+  BEDROOM: 'Спальня',
+  HALLWAY: 'Коридор',
+  BALCONY: 'Балкон',
+  OTHER: 'Інше'
+};
+
+export const PHOTO_STATUS_LABELS: Record<PhotoStatus, string> = {
+  USABLE: 'Придатне',
+  POOR_QUALITY: 'Низька якість',
+  NOT_A_ROOM: 'Не кімната'
+};
+
+export function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} Б`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} КБ`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} МБ`;
+}

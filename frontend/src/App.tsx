@@ -10,6 +10,7 @@ import { ChoreEditPage } from './pages/chores/ChoreEditPage';
 import { ConfirmationsPage } from './pages/chores/ConfirmationsPage';
 import { HouseholdsPage } from './pages/HouseholdsPage';
 import { MembersPage } from './pages/members/MembersPage';
+import { PhotosPage } from './pages/photos/PhotosPage';
 import { StatisticsPage } from './pages/statistics/StatisticsPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -34,6 +35,7 @@ export function App() {
                 <Route path="confirmations" element={<ConfirmationsPage />} />
                 <Route path="members" element={<MembersPage />} />
                 <Route path="statistics" element={<StatisticsPage />} />
+                <Route path="photos" element={<PhotosPage />} />
               </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Route>
