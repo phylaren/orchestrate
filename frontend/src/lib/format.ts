@@ -1,0 +1,64 @@
+import type { MembershipPermission } from '../api/types';
+
+const LOCALE = 'uk-UA';
+
+export function formatDate(value: string | null | undefined): string {
+  if (!value) return '—';
+  return new Date(value).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+export function formatDateTime(value: string | null | undefined): string {
+  if (!value) return '—';
+  return new Date(value).toLocaleString(LOCALE, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+
+export function formatRelative(value: string | null | undefined, now: number = Date.now()): string {
+  if (!value) return '—';
+  const diffMs = new Date(value).getTime() - now;
+  const abs = Math.abs(diffMs);
+  const minute = 60_000;
+  const hour = 60 * minute;
+  const day = 24 * hour;
+  const rtf = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' });
+  if (abs < hour) return rtf.format(Math.round(diffMs / minute), 'minute');
+  if (abs < day) return rtf.format(Math.round(diffMs / hour), 'hour');
+  return rtf.format(Math.round(diffMs / day), 'day');
+}
+
+export function pluralize(count: number, one: string, few: string, many: string): string {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+}
+
+export function formatRecurrence(days: number): string {
+  if (days === 1) return 'щодня';
+  if (days === 7) return 'щотижня';
+  if (days === 14) return 'раз на два тижні';
+  if (days === 30) return 'щомісяця';
+  return `кожні ${days} ${pluralize(days, 'день', 'дні', 'днів')}`;
+}
+
+export const PERMISSION_LABELS: Record<MembershipPermission, string> = {
+  MANAGE_CHORES: 'Керувати обов’язками',
+  CONFIRM_COMPLETIONS: 'Підтверджувати виконання',
+  ASSIGN_PARTICIPANTS: 'Призначати учасників',
+  INVITE_MEMBERS: 'Запрошувати учасників',
+  MANAGE_MEMBERS: 'Керувати учасниками'
+};
+
+export const PERMISSION_DESCRIPTIONS: Record<MembershipPermission, string> = {
+  MANAGE_CHORES: 'Створювати, змінювати й видаляти обов’язки',
+  CONFIRM_COMPLETIONS: 'Підтверджувати або відхиляти виконання інших',
+  ASSIGN_PARTICIPANTS: 'Додавати мешканців до груп виконання',
+  INVITE_MEMBERS: 'Генерувати й відкликати код запрошення',
+  MANAGE_MEMBERS: 'Змінювати права та видаляти учасників'
+};

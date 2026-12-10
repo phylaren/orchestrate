@@ -1,0 +1,27 @@
+.household-card h3 {
+  margin-bottom: 4px;
+}
+
+.household-card .row {
+  margin-top: 12px;
+}
+
+.invite-code {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  border: 1px dashed var(--border);
+  display: inline-block;
+}
+
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-header p {
+  margin: 0;
+}
