@@ -42,3 +42,9 @@
 .description {
   white-space: pre-wrap;
 }
+
+.btn.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}

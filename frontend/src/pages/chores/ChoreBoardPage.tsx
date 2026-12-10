@@ -21,7 +21,7 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 
 export function ChoreBoardPage() {
-  const { householdId } = useHousehold();
+  const { householdId, can } = useHousehold();
   const { user } = useAuth();
   const chores = useAsync(() => choresApi.list(householdId), [householdId]);
   const [filter, setFilter] = useState<Filter>('all');
@@ -75,6 +75,13 @@ export function ChoreBoardPage() {
             </Button>
           ))}
         </div>
+        {can('MANAGE_CHORES') && (
+          <div className="row">
+            <Link to="chores/new" className="btn btn-primary">
+              Новий обов’язок
+            </Link>
+          </div>
+        )}
       </div>
 
       <Alert>{actionError}</Alert>
