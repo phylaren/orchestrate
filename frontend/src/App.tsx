@@ -12,6 +12,7 @@ import { ConfirmationsPage } from './pages/chores/ConfirmationsPage';
 import { HouseholdsPage } from './pages/HouseholdsPage';
 import { MembersPage } from './pages/members/MembersPage';
 import { PhotosPage } from './pages/photos/PhotosPage';
+import { HouseholdSettingsPage } from './pages/settings/HouseholdSettingsPage';
 import { StatisticsPage } from './pages/statistics/StatisticsPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -38,6 +39,7 @@ export function App() {
                 <Route path="members" element={<MembersPage />} />
                 <Route path="statistics" element={<StatisticsPage />} />
                 <Route path="photos" element={<PhotosPage />} />
+                <Route path="settings" element={<HouseholdSettingsPage />} />
               </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Route>

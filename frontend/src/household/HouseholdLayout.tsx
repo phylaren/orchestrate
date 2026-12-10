@@ -15,7 +15,8 @@ const TABS: Tab[] = [
   { to: 'confirmations', label: 'Підтвердження' },
   { to: 'members', label: 'Учасники' },
   { to: 'statistics', label: 'Статистика' },
-  { to: 'photos', label: 'Фото кімнат' }
+  { to: 'photos', label: 'Фото кімнат' },
+  { to: 'settings', label: 'Налаштування' }
 ];
 
 function HouseholdHeader() {
