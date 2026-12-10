@@ -1,0 +1,44 @@
+.chore-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chore-card h3 {
+  margin: 0;
+}
+
+.chore-card .chore-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.chore-card .chore-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chore-card.my-turn {
+  border-color: var(--primary);
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filters .btn.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.description {
+  white-space: pre-wrap;
+}

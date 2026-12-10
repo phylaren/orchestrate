@@ -2,6 +2,8 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
 import { Layout } from './components/Layout';
 import { RequireAuth } from './components/RequireAuth';
+import { HouseholdLayout } from './household/HouseholdLayout';
+import { ChoreBoardPage } from './pages/chores/ChoreBoardPage';
 import { HouseholdsPage } from './pages/HouseholdsPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -18,6 +20,9 @@ export function App() {
             <Route element={<Layout />}>
               <Route index element={<Navigate to="/households" replace />} />
               <Route path="/households" element={<HouseholdsPage />} />
+              <Route path="/households/:householdId" element={<HouseholdLayout />}>
+                <Route index element={<ChoreBoardPage />} />
+              </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Route>
