@@ -1,8 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
 import { Layout } from './components/Layout';
-import { RequireAuth } from './components/RequireAuth';
+import { RequireAdmin, RequireAuth } from './components/RequireAuth';
 import { HouseholdLayout } from './household/HouseholdLayout';
+import { AdminPage } from './pages/admin/AdminPage';
 import { ChoreBoardPage } from './pages/chores/ChoreBoardPage';
 import { ChoreCreatePage } from './pages/chores/ChoreCreatePage';
 import { ChoreDetailPage } from './pages/chores/ChoreDetailPage';
@@ -43,6 +44,9 @@ export function App() {
                 <Route path="settings" element={<HouseholdSettingsPage />} />
               </Route>
               <Route path="/profile" element={<ProfilePage />} />
+              <Route element={<RequireAdmin />}>
+                <Route path="/admin" element={<AdminPage />} />
+              </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Route>
