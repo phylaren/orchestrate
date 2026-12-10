@@ -1,4 +1,4 @@
-import type { MembershipPermission } from '../api/types';
+import type { ConfirmationStatus, MembershipPermission } from '../api/types';
 
 const LOCALE = 'uk-UA';
 
@@ -61,4 +61,18 @@ export const PERMISSION_DESCRIPTIONS: Record<MembershipPermission, string> = {
   ASSIGN_PARTICIPANTS: 'Додавати мешканців до груп виконання',
   INVITE_MEMBERS: 'Генерувати й відкликати код запрошення',
   MANAGE_MEMBERS: 'Змінювати права та видаляти учасників'
+};
+
+export const CONFIRMATION_LABELS: Record<ConfirmationStatus, string> = {
+  NOT_REQUIRED: 'Виконано',
+  PENDING: 'Очікує підтвердження',
+  CONFIRMED: 'Підтверджено',
+  REJECTED: 'Відхилено'
+};
+
+export const CONFIRMATION_BADGES: Record<ConfirmationStatus, string> = {
+  NOT_REQUIRED: 'badge badge-success',
+  PENDING: 'badge badge-warning',
+  CONFIRMED: 'badge badge-success',
+  REJECTED: 'badge badge-danger'
 };

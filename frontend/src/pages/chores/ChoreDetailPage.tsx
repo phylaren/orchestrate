@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { choresApi } from '../../api/endpoints';
+import { choresApi, completionsApi } from '../../api/endpoints';
 import { ApiError, errorMessage } from '../../api/errors';
 import { Alert, Button, Spinner } from '../../components/ui';
 import { useHousehold } from '../../household/HouseholdContext';
 import { useAsync } from '../../hooks/useAsync';
 import { formatDate, formatRecurrence } from '../../lib/format';
+import { CompletionsCard } from './CompletionsCard';
 import { ParticipantsCard } from './ParticipantsCard';
 import { RotationCard } from './RotationCard';
 import './chores.css';
@@ -27,13 +28,14 @@ export function ChoreDetailPage() {
   const [error, setError] = useState('');
 
   const details = useAsync(async () => {
-    const [chore, assignment, rotation, participants] = await Promise.all([
+    const [chore, assignment, rotation, participants, completions] = await Promise.all([
       choresApi.get(householdId, choreId),
       optional(choresApi.assignment(householdId, choreId)),
       optional(choresApi.rotation(householdId, choreId)),
-      choresApi.participants(householdId, choreId)
+      choresApi.participants(householdId, choreId),
+      completionsApi.list(householdId, choreId)
     ]);
-    return { chore, assignment, rotation, participants };
+    return { chore, assignment, rotation, participants, completions };
   }, [householdId, choreId]);
 
   async function handleDelete() {
@@ -60,7 +62,7 @@ export function ChoreDetailPage() {
     );
   }
 
-  const { chore, assignment, rotation, participants } = details.data;
+  const { chore, assignment, rotation, participants, completions } = details.data;
 
   return (
     <div className="stack">
@@ -97,6 +99,8 @@ export function ChoreDetailPage() {
         <RotationCard assignment={assignment} rotation={rotation} />
         <ParticipantsCard choreId={choreId} participants={participants} onChanged={details.reload} />
       </div>
+
+      <CompletionsCard chore={chore} assignment={assignment} completions={completions} onChanged={details.reload} />
     </div>
   );
 }
