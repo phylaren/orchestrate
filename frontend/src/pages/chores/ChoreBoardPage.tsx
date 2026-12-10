@@ -77,6 +77,9 @@ export function ChoreBoardPage() {
         </div>
         {can('MANAGE_CHORES') && (
           <div className="row">
+            <Link to="chores/import" className="btn">
+              Імпорт CSV
+            </Link>
             <Link to="chores/new" className="btn btn-primary">
               Новий обов’язок
             </Link>

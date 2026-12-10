@@ -7,6 +7,7 @@ import { ChoreBoardPage } from './pages/chores/ChoreBoardPage';
 import { ChoreCreatePage } from './pages/chores/ChoreCreatePage';
 import { ChoreDetailPage } from './pages/chores/ChoreDetailPage';
 import { ChoreEditPage } from './pages/chores/ChoreEditPage';
+import { ChoreImportPage } from './pages/chores/ChoreImportPage';
 import { ConfirmationsPage } from './pages/chores/ConfirmationsPage';
 import { HouseholdsPage } from './pages/HouseholdsPage';
 import { MembersPage } from './pages/members/MembersPage';
@@ -30,6 +31,7 @@ export function App() {
               <Route path="/households/:householdId" element={<HouseholdLayout />}>
                 <Route index element={<ChoreBoardPage />} />
                 <Route path="chores/new" element={<ChoreCreatePage />} />
+                <Route path="chores/import" element={<ChoreImportPage />} />
                 <Route path="chores/:choreId" element={<ChoreDetailPage />} />
                 <Route path="chores/:choreId/edit" element={<ChoreEditPage />} />
                 <Route path="confirmations" element={<ConfirmationsPage />} />
