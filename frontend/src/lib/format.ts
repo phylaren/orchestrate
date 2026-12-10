@@ -1,4 +1,4 @@
-import type { ConfirmationStatus, MembershipPermission } from '../api/types';
+import type { ConfirmationStatus, MembershipPermission, SwapRequestStatus, SwapType } from '../api/types';
 
 const LOCALE = 'uk-UA';
 
@@ -75,4 +75,21 @@ export const CONFIRMATION_BADGES: Record<ConfirmationStatus, string> = {
   PENDING: 'badge badge-warning',
   CONFIRMED: 'badge badge-success',
   REJECTED: 'badge badge-danger'
+};
+
+export const SWAP_STATUS_LABELS: Record<SwapRequestStatus, string> = {
+  PENDING: 'Очікує відповіді',
+  ACCEPTED: 'Прийнято',
+  REJECTED: 'Відхилено'
+};
+
+export const SWAP_STATUS_BADGES: Record<SwapRequestStatus, string> = {
+  PENDING: 'badge badge-warning',
+  ACCEPTED: 'badge badge-success',
+  REJECTED: 'badge badge-danger'
+};
+
+export const SWAP_TYPE_LABELS: Record<SwapType, string> = {
+  PERMANENT: 'Постійний',
+  TEMPORARY: 'Тимчасовий'
 };

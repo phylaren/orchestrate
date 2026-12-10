@@ -9,6 +9,7 @@ import { formatDate, formatRecurrence } from '../../lib/format';
 import { CompletionsCard } from './CompletionsCard';
 import { ParticipantsCard } from './ParticipantsCard';
 import { RotationCard } from './RotationCard';
+import { SwapRequestsCard } from './SwapRequestsCard';
 import './chores.css';
 
 async function optional<T>(promise: Promise<T>): Promise<T | null> {
@@ -101,6 +102,13 @@ export function ChoreDetailPage() {
       </div>
 
       <CompletionsCard chore={chore} assignment={assignment} completions={completions} onChanged={details.reload} />
+
+      <SwapRequestsCard
+        choreId={choreId}
+        assignment={assignment}
+        participants={participants}
+        onChanged={details.reload}
+      />
     </div>
   );
 }
